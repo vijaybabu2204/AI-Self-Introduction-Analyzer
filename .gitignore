@@ -1,0 +1,17 @@
+# Root gitignore
+.venv/
+__pycache__/
+*.pyc
+
+# Frontend dependencies and builds
+frontend/node_modules/
+frontend/dist/
+
+# User uploads and generated reports
+uploads/
+reports/
+
+# Environment configurations and logs
+.env
+*.log
+.DS_Store
