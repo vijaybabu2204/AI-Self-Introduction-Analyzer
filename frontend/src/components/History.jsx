@@ -26,23 +26,15 @@ function History({ historyList, onViewReport }) {
             {historyList.map((item, idx) => (
               <div key={idx} className="history-item">
                 {/* Cyber-badge scanner lines */}
-                <div style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  width: '4px',
-                  height: '100%',
-                  background: 'var(--accent-gradient)',
-                  borderRadius: '16px 0 0 16px'
-                }}></div>
+                <div className="history-accent-border"></div>
                 
-                <div className="history-details" style={{ paddingLeft: '0.5rem' }}>
-                  <div className="history-filename" style={{ fontFamily: 'var(--heading)', textTransform: 'uppercase', fontSize: '1.15rem', color: '#fff', letterSpacing: '0.5px' }}>
+                <div className="history-details">
+                  <div className="history-filename">
                     {item.fileName}
                   </div>
                   <div className="history-meta">
-                    <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>📅 {item.date}</span>
-                    <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>💾 {item.fileSize}</span>
+                    <span>📅 {item.date}</span>
+                    <span>💾 {item.fileSize}</span>
                   </div>
                   
                   <div className="history-stats-row">
@@ -61,8 +53,8 @@ function History({ historyList, onViewReport }) {
                   </div>
                 </div>
                 
-                <div style={{ zIndex: 5 }}>
-                  <button className="btn-primary" onClick={() => onViewReport(item)} style={{ padding: '0.6rem 1.4rem', fontSize: '0.8rem' }}>
+                <div className="history-action">
+                  <button className="btn-primary history-load-btn" onClick={() => onViewReport(item)}>
                     Load Report
                   </button>
                 </div>

@@ -1211,3 +1211,396 @@ body::after {
 .page-enter {
   animation: pageEnter 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+/* Custom Responsive Styles */
+.recorder-tabs {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 2.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.calibration-console {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 2.5rem;
+  align-items: center;
+  margin-top: 1rem;
+  min-height: 380px;
+}
+
+.calibration-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--core-bg);
+  border: var(--ring-border-2);
+  border-radius: 50%;
+  width: 260px;
+  height: 260px;
+  margin: 0 auto;
+  position: relative;
+  box-shadow: var(--core-shadow);
+  transition: all 0.3s ease;
+}
+
+.visual-ring-1 {
+  position: absolute;
+  inset: -8px;
+  border: var(--ring-border-1);
+  border-radius: 50%;
+  animation: var(--ring-animation-1);
+  opacity: 0.6;
+}
+
+.visual-ring-2 {
+  position: absolute;
+  inset: -16px;
+  border: 1px dashed var(--accent-cyan);
+  border-radius: 50%;
+  animation: var(--ring-animation-2);
+  opacity: 0.4;
+}
+
+.visual-icon {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.visual-status-text {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  text-align: center;
+  max-width: 180px;
+  line-height: 1.4;
+  margin-bottom: 1.25rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.calibration-btn {
+  font-size: 0.8rem;
+  padding: 0.65rem 1.4rem;
+  z-index: 10;
+}
+
+.preflight-checklist {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 340px;
+}
+
+.checklist-title {
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.checklist-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--bg-tertiary);
+  padding: 0.55rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+}
+
+.checklist-item.warning {
+  background: rgba(245, 158, 11, 0.05);
+  border-color: rgba(245, 158, 11, 0.2);
+}
+
+.checklist-icon-check {
+  color: #10b981;
+  font-weight: bold;
+}
+
+.checklist-icon-warning {
+  color: #f59e0b;
+  font-weight: bold;
+}
+
+.realtime-indicators {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background-color: rgba(5, 2, 10, 0.85);
+  padding: 0.9rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 245, 255, 0.15);
+  z-index: 10;
+  text-align: left;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+.indicator-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: #10b981;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.indicator-icon {
+  font-size: 0.9rem;
+}
+
+.indicator-item.pulse-green .indicator-icon {
+  font-size: 1rem;
+  animation: blinkIndicator 1.5s infinite alternate;
+}
+
+.dashboard-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin: 0;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+[data-theme='aura'] .dashboard-title {
+  color: transparent;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 25px rgba(0, 245, 255, 0.15);
+}
+
+.history-accent-border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--accent-gradient);
+  border-radius: 16px 0 0 16px;
+}
+
+.history-details {
+  padding-left: 0.5rem;
+}
+
+.history-meta span {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.history-action {
+  z-index: 5;
+}
+
+.history-load-btn {
+  padding: 0.6rem 1.4rem;
+  font-size: 0.8rem;
+}
+
+/* Media Queries for Responsive & Flexible Mobile Application Viewports */
+
+@media (max-width: 1024px) {
+  .calibration-console {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    min-height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 1.25rem 2rem;
+  }
+  .main-content {
+    padding: 2rem 1.5rem;
+  }
+  .home-hero h1 {
+    font-size: 3rem !important;
+  }
+  .home-hero p {
+    font-size: 1.1rem !important;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Stack navbar items vertically to fit mobile viewports */
+  .navbar {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    align-items: center;
+  }
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .nav-item {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  /* Make main content more narrow screen friendly */
+  .main-content {
+    padding: 1.5rem 1rem;
+  }
+
+  /* Home hero typography sizing adjustments */
+  .home-hero {
+    margin: 1.5rem auto;
+    gap: 1rem;
+  }
+  .home-hero h1 {
+    font-size: 2.1rem !important;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+  }
+  .home-hero p {
+    font-size: 0.95rem !important;
+    line-height: 1.5;
+  }
+
+  /* Recorder and Calibration styling */
+  .recorder-tabs {
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .tab-button {
+    width: 100%;
+    text-align: center;
+    font-size: 0.8rem;
+    padding: 0.5rem 1rem;
+  }
+  .preflight-checklist {
+    padding: 1.5rem;
+    min-height: auto;
+  }
+  .checklist-item {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  /* Recording UI camera feed aspect ratio and overlays */
+  .camera-feed-wrapper {
+    border-radius: 20px 8px 20px 8px;
+  }
+  .rec-indicator, .timer-badge {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.65rem;
+    top: 0.75rem;
+  }
+  .rec-indicator {
+    left: 0.75rem;
+  }
+  .timer-badge {
+    right: 0.75rem;
+  }
+
+  /* Real-time mic/cam feed overlays resized for small screens */
+  .realtime-indicators {
+    bottom: 0.75rem;
+    left: 0.75rem;
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
+    gap: 0.35rem;
+  }
+  .indicator-item {
+    font-size: 0.65rem;
+  }
+  .indicator-icon {
+    font-size: 0.75rem;
+  }
+
+  /* Dashboard headers and action lists */
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .dashboard-title {
+    font-size: 1.8rem;
+  }
+  .dashboard-actions {
+    width: 100%;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .dashboard-actions button {
+    width: 100%;
+    padding: 0.75rem;
+  }
+
+  /* History list items wrapping logic */
+  .history-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+    padding: 1.25rem;
+  }
+  .history-details {
+    padding-left: 0;
+  }
+  .history-filename {
+    font-size: 1.1rem;
+  }
+  .history-meta {
+    gap: 1rem;
+  }
+  .history-stats-row {
+    gap: 0.5rem;
+  }
+  .history-stat-badge {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.55rem;
+  }
+  .history-action {
+    width: 100%;
+  }
+  .history-load-btn {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  /* Glass Card padding fallback */
+  .glass-card {
+    padding: 1.5rem;
+    border-radius: 20px 8px 20px 8px;
+  }
+  
+  /* Upload Area padding falls back */
+  .drag-area {
+    padding: 3rem 1.5rem;
+  }
+  .drag-area h3 {
+    font-size: 1.15rem;
+  }
+}
+

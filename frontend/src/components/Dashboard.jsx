@@ -129,17 +129,7 @@ function Dashboard({ report, onReset, onSaveReport, theme }) {
     <div className="page-enter">
       <div className="dashboard-header">
         <div>
-          <h1 style={{ 
-            fontSize: '2.25rem', 
-            fontWeight: '800', 
-            margin: 0, 
-            color: theme === 'aura' ? 'transparent' : 'var(--text-primary)', 
-            background: theme === 'aura' ? 'var(--accent-gradient)' : 'none',
-            WebkitBackgroundClip: theme === 'aura' ? 'text' : 'initial',
-            WebkitTextFillColor: theme === 'aura' ? 'transparent' : 'initial',
-            letterSpacing: '-0.5px',
-            textShadow: theme === 'aura' ? '0 0 25px rgba(0, 245, 255, 0.15)' : 'none'
-          }}>
+          <h1 className="dashboard-title">
             Analysis Report
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginTop: '0.25rem' }}>
@@ -180,7 +170,7 @@ function Dashboard({ report, onReset, onSaveReport, theme }) {
       </div>
 
       {/* 8 Cyber-Gauges Grid */}
-      <div className="metrics-overview" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
+      <div className="metrics-overview">
         {/* Metric 1: Overall Score */}
         <CircularGauge 
           value={report.score} 

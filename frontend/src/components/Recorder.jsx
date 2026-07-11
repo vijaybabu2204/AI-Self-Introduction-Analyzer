@@ -325,7 +325,7 @@ function Recorder({ onUploadStart, onUploadComplete, theme }) {
         </p>
 
         {/* Navigation Tabs */}
-        <div style={{ display: 'flex', gap: '0.5rem', borderBottom: '1px solid var(--border-color)', marginBottom: '2.5rem', paddingBottom: '0.5rem' }}>
+        <div className="recorder-tabs">
           <button 
             className={`tab-button ${activeTab === 'record' ? 'active' : ''}`} 
             onClick={() => handleTabChange('record')}
@@ -345,115 +345,46 @@ function Recorder({ onUploadStart, onUploadComplete, theme }) {
           <div>
             {recordState === 'idle' ? (
               /* Idle state: Split Calibration Dashboard Console */
-              <div className="calibration-console" style={{
-                display: 'grid',
-                gridTemplateColumns: '1fr 1.2fr',
-                gap: '2.5rem',
-                alignItems: 'center',
-                marginTop: '1rem',
-                minHeight: '380px'
-              }}>
+              <div className="calibration-console">
                 {/* Left Column: Concentric Scanner Ring & Initiate button */}
-                <div style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  background: 'var(--core-bg)',
-                  border: 'var(--ring-border-2)',
-                  borderRadius: '50%',
-                  width: '260px',
-                  height: '260px',
-                  margin: '0 auto',
-                  position: 'relative',
-                  boxShadow: 'var(--core-shadow)',
-                  transition: 'all 0.3s ease'
-                }}>
+                <div className="calibration-visual">
                   {/* Outer Orbit */}
-                  <div style={{
-                    position: 'absolute',
-                    inset: '-8px',
-                    border: 'var(--ring-border-1)',
-                    borderRadius: '50%',
-                    animation: 'var(--ring-animation-1)',
-                    opacity: 0.6
-                  }}></div>
+                  <div className="visual-ring-1"></div>
                   
                   {/* Inner Orbit */}
-                  <div style={{
-                    position: 'absolute',
-                    inset: '-16px',
-                    border: '1px dashed var(--accent-cyan)',
-                    borderRadius: '50%',
-                    animation: 'var(--ring-animation-2)',
-                    opacity: 0.4
-                  }}></div>
+                  <div className="visual-ring-2"></div>
 
-                  <span style={{ fontSize: '3rem', marginBottom: '0.5rem' }}>📷</span>
-                  <p style={{ 
-                    color: 'var(--text-secondary)', 
-                    fontSize: '0.85rem', 
-                    textAlign: 'center', 
-                    maxWidth: '180px', 
-                    lineHeight: '1.4', 
-                    marginBottom: '1.25rem',
-                    fontWeight: '600',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.5px'
-                  }}>
+                  <span className="visual-icon">📷</span>
+                  <p className="visual-status-text">
                     Biometric Feed Offline
                   </p>
                   
-                  <button className="btn-primary" onClick={startRecordingFlow} style={{ fontSize: '0.8rem', padding: '0.65rem 1.4rem', zIndex: 10 }}>
+                  <button className="btn-primary calibration-btn" onClick={startRecordingFlow}>
                     Initiate Link
                   </button>
                 </div>
 
                 {/* Right Column: Pre-Flight Diagnostics Check */}
-                <div className="glass-card" style={{
-                  padding: '2rem',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'center',
-                  minHeight: '340px'
-                }}>
-                  <h4 style={{ 
-                    color: 'var(--text-primary)', 
-                    fontSize: '1.1rem', 
-                    marginBottom: '1.25rem', 
-                    display: 'flex', 
-                    alignItems: 'center', 
-                    gap: '0.6rem', 
-                    textTransform: 'uppercase', 
-                    letterSpacing: '0.5px' 
-                  }}>
+                <div className="glass-card preflight-checklist">
+                  <h4 className="checklist-title">
                     <span>📋</span> Pre-Recording Checklist
                   </h4>
                   
-                  <ul style={{
-                    listStyle: 'none',
-                    padding: 0,
-                    margin: 0,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '0.75rem',
-                    color: 'var(--text-primary)',
-                    fontSize: '0.85rem'
-                  }}>
-                    <li style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', background: 'var(--bg-tertiary)', padding: '0.55rem 0.9rem', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
-                      <span style={{ color: '#10b981', fontWeight: 'bold' }}>✔</span> Ambient Lighting Calibration
+                  <ul className="checklist-items">
+                    <li className="checklist-item">
+                      <span className="checklist-icon-check">✔</span> Ambient Lighting Calibration
                     </li>
-                    <li style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', background: 'var(--bg-tertiary)', padding: '0.55rem 0.9rem', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
-                      <span style={{ color: '#10b981', fontWeight: 'bold' }}>✔</span> Eye Contact Target Alignment
+                    <li className="checklist-item">
+                      <span className="checklist-icon-check">✔</span> Eye Contact Target Alignment
                     </li>
-                    <li style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', background: 'var(--bg-tertiary)', padding: '0.55rem 0.9rem', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
-                      <span style={{ color: '#10b981', fontWeight: 'bold' }}>✔</span> Unobstructed Facial Landmarks
+                    <li className="checklist-item">
+                      <span className="checklist-icon-check">✔</span> Unobstructed Facial Landmarks
                     </li>
-                    <li style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', background: 'var(--bg-tertiary)', padding: '0.55rem 0.9rem', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
-                      <span style={{ color: '#10b981', fontWeight: 'bold' }}>✔</span> Vocal Level Amplitude Checks
+                    <li className="checklist-item">
+                      <span className="checklist-icon-check">✔</span> Vocal Level Amplitude Checks
                     </li>
-                    <li style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', background: 'rgba(245, 158, 11, 0.05)', padding: '0.55rem 0.9rem', borderRadius: '6px', border: '1px solid rgba(245, 158, 11, 0.2)', color: 'var(--text-primary)' }}>
-                      <span style={{ color: '#f59e0b', fontWeight: 'bold' }}>⚠</span> Maximum Evaluation Duration: 60 Seconds
+                    <li className="checklist-item warning">
+                      <span className="checklist-icon-warning">⚠</span> Maximum Evaluation Duration: 60 Seconds
                     </li>
                   </ul>
                 </div>
@@ -512,32 +443,18 @@ function Recorder({ onUploadStart, onUploadComplete, theme }) {
                     </div>
 
                     {/* Sci-Fi Real-Time Indicators */}
-                    <div className="realtime-indicators" style={{
-                      position: 'absolute',
-                      bottom: '1.25rem',
-                      left: '1.25rem',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '0.5rem',
-                      backgroundColor: 'rgba(5, 2, 10, 0.85)',
-                      padding: '0.9rem 1.25rem',
-                      borderRadius: '12px',
-                      border: '1px solid rgba(0, 245, 255, 0.15)',
-                      zIndex: 10,
-                      textAlign: 'left',
-                      boxShadow: '0 8px 32px rgba(0,0,0,0.6)'
-                    }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.75rem', color: '#10b981', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                        <span style={{ fontSize: '0.9rem' }}>🎤</span> MIC FEED: ON
+                    <div className="realtime-indicators">
+                      <div className="indicator-item">
+                        <span className="indicator-icon">🎤</span> MIC FEED: ON
                       </div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.75rem', color: '#10b981', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                        <span style={{ fontSize: '0.9rem' }}>📷</span> CAM FEED: ON
+                      <div className="indicator-item">
+                        <span className="indicator-icon">📷</span> CAM FEED: ON
                       </div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.75rem', color: '#10b981', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                        <span className="pulse-green-indicator" style={{ fontSize: '1rem' }}>😀</span> FACE DETECTED
+                      <div className="indicator-item pulse-green">
+                        <span className="indicator-icon">😀</span> FACE DETECTED
                       </div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.75rem', color: '#10b981', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                        <span className="pulse-green-indicator" style={{ fontSize: '1rem' }}>👀</span> GAZE LOCK ACTIVE
+                      <div className="indicator-item pulse-green">
+                        <span className="indicator-icon">👀</span> GAZE LOCK ACTIVE
                       </div>
                     </div>
                   </>
